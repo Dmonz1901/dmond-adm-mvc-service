@@ -1,0 +1,82 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  namespace: gm-rcm-stg
+  name: gm-rcm-adm-manage-service-config
+data:
+  application.yml: |
+    logging:
+      level:
+        root: ERROR
+        krungthai.gm.rcm.adm.manage.service: DEBUG
+    
+    spring:
+      application:
+        name: "gm-rcm-adm-manage-service"
+      datasource:
+        url: jdbc:mysql://100.127.169.232:3306/GM_RETAIL?useSSL=true&requireSSL=true&verifyServerCertificate=false
+        username: ENC(NbXjl82jxHdqr6bxll+O/0ztb/kFx5BF)
+        password: ENC(4sKUKw4SRfzdqHTg4quxTiAxH6CMJRy4)
+        hikari:
+          maximum-pool-size: 20
+          connection-timeout: 300000
+          minimum-idle: 10
+          idle-timeout: 30000
+          max-lifetime: 1800000
+          leak-detection-threshold: 60000
+          connection-test-query: SELECT 1
+      jpa:
+        properties:
+          hibernate:
+            dialect: org.hibernate.dialect.MySQLDialect
+        show-sql: false
+      data:
+        redis:
+          password: q50kiylp3GFFwZpf
+          timeout: 5000ms
+          cluster:
+            nodes:
+              - 100.127.169.225:7000
+              - 100.127.169.226:7000
+              - 100.127.169.227:7000
+              - 100.127.169.225:7001
+              - 100.127.169.226:7001
+              - 100.127.169.227:7001
+          hash:
+            message:
+              prefix: "GM_RETAIL:SYSTEM:Message"
+    
+    management:
+      health:
+        redis:
+          enabled: false
+      endpoint:
+        health:
+          show-details: always
+    
+    jasypt:
+      encryptor:
+        password: gm-retail-encrypt-pwd
+        algorithm: PBEWITHMD5ANDDES
+        iv-generator-classname: org.jasypt.iv.NoIvGenerator
+    
+    server:
+      port: 8080
+      servlet.context-path: /krungthai-gm-rcm-adm-manage-service
+    
+    app:
+      suffix: gm-rcm-adm-manage-service
+      team: gm-retail
+      adKtb:
+        urls: "LDAP://10.9.212.96:389"
+        base: "OU=KTBUsers,DC=DOMAIN,DC=KTB,DC=CO,DC=TH"
+        username: cjJptNj3nwmRBr7kH2sMFcY4dM7Sw21OEMcDvO0tEK939cr3+jOMlQ==
+        password: KD931ALeKeK+VZcON4n0QRXtpXm2IBLX
+      adm:
+        super-admin:
+          users:
+            - username: ENC(vGynyFRPTvnds1QETF8+dCyS+NHMiDCg)
+              roleCode: SUPER_ADMIN
+        iam:
+          enable: false
+          system: Test-
